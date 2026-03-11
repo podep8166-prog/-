@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محلات الحاج سلمي عبدالله</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <nav class="top-navbar">
+        <div class="nav-logo">
+            <span style="color: var(--neon-cyan); font-size: 24px;">🏗️</span> 
+            </div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <div class="nav-cart" onclick="openCartFullscreen()">
+                <span style="font-size: 24px;">🛒</span>
+                <span id="cart-counter" class="badge">0</span>
+            </div>
+            <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <div id="side-menu" class="side-menu hidden">
+        <div id="user-welcome-menu" class="menu-header">أهلاً بك يا زائر</div>
+        <a href="#" onclick="openLoginModal(); toggleMenu();">🔑 تسجيل الدخول / حساب جديد</a>
+        <a href="#" onclick="openCartFullscreen(); toggleMenu();">🛍️ سلة المشتريات</a>
+        <a href="tel:01016833267">📞 اتصل بنا</a>
+        <a href="#" onclick="logout(); toggleMenu();" id="logout-link" style="display:none; color:#ff4d4d;">🚪 تسجيل الخروج</a>
+    </div>
+
+    <div id="login-modal" class="modal-bg hidden" style="z-index: 999999;">
+        <div class="login-card animate__animated animate__zoomIn">
+            <button onclick="closeLoginModal()" class="close-x-btn" style="position:absolute; top:15px; left:15px;">✕</button>
+            <h2 class="login-title">حساب العميل</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">سجل لتصبح مشتري دائم لدينا</p>
+            
+            <input type="text" id="login-user" class="login-input" placeholder="اسم المستخدم">
+            <input type="password" id="login-pass" class="login-input" placeholder="كلمة المرور">
+            
+            <button onclick="performSystemLogin()" class="btn-primary" style="width: 100%;">دخول 🚀</button>
+            <div class="divider">أو</div>
+            <button onclick="openGoogleStep1()" class="login-google-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" style="width:20px; vertical-align:middle; margin-left:8px;">
+                تسجيل عبر حساب Google
+            </button>
+        </div>
+    </div>
+
+    <div id="google-modal" class="modal-bg hidden" style="z-index: 9999999;">
+        <div class="google-box animate__animated animate__fadeInUp" id="google-step-1">
+            <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" style="width: 50px; margin-bottom: 10px;">
+            <h2 style="color: #202124; font-size: 24px;">تسجيل الدخول</h2>
+            <input type="email" id="google-email" class="google-input" placeholder="البريد الإلكتروني">
+            <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                <button onclick="closeGoogleModal()" class="google-btn-text">إلغاء</button>
+                <button onclick="goToGoogleStep2()" class="google-btn-solid">التالي</button>
+            </div>
+        </div>
+        <div class="google-box hidden animate__animated animate__fadeInRight" id="google-step-2">
+            <h2 style="color: #202124; font-size: 24px;">مرحباً</h2>
+            <p id="display-google-email" style="color: #5f6368; margin-bottom: 20px;"></p>
+            <input type="password" id="google-pass" class="google-input" placeholder="كلمة المرور">
+            <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                <button onclick="backToGoogleStep1()" class="google-btn-text">رجوع</button>
+                <button onclick="submitGoogleLogin()" class="google-btn-solid">التالي</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="floating-ai" onclick="toggleAIChat()">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="AI">
+    </div>
+    <div id="ai-chat-box" class="hidden">
+        <div class="ai-header">
+            <span>🤖 المساعد الذكي زيكو</span>
+            <button onclick="toggleAIChat()" style="background:none; border:none; color:#fff; font-size:18px;">✕</button>
+        </div>
+        <div class="ai-body" id="ai-messages">
+            <div class="ai-msg">أهلاً بيك! أنا المساعد الذكي. اخبارك إيه؟ اقدر اساعدك في الأسعار أو الطقس أو الصلاحية؟</div>
+        </div>
+        <div class="ai-footer">
+            <input type="text" id="ai-input" placeholder="اكتب رسالتك..." onkeypress="handleAIKey(event)">
+            <button onclick="sendAIMessage()">➤</button>
+        </div>
+    </div>
+
+    <header class="hero-section wow animate__fadeIn" data-wow-duration="1.5s">
+        <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+            <div class="glowing-folder-title wow animate__pulse" data-wow-iteration="infinite">
+                <h1 style="margin: 0; font-size: 28px; color: #fff;">محلات الحاج سلمي لمواد البناء</h1>
+            </div>
+        </div>
+
+        <div class="hero-badge">✨ يوجد توصيل وتقسيط لجميع العملاء</div>
+        
+        <h2 class="hero-address-glow">
+            📍 محافظة شمال سيناء - بئر العبد - شارع مجلس المدينة<br>جميع الخامات بأعلى جودة وأفضل سعر.
+        </h2>
+
+        <div class="hero-phones-container">
+            <a href="tel:01016833267">01016833267 📞</a>
+            <a href="tel:01016838419">01016838419 📞</a>
+        </div>
+    </header>
+
+    <section class="store-block">
+        <h2 class="section-title wow animate__fadeInRight">🏠 قسم الكميات والجملة</h2>
+        <div class="grid-layout" id="main-grid"></div>
+    </section>
+
+    <section class="store-block retail-section">
+        <h2 class="section-title wow animate__fadeInRight">🛍️ قسم التجزئة والمقاسات</h2>
+        <div class="grid-layout" id="retail-grid"></div>
+    </section>
+
+    <footer class="shop-footer"><p>&copy; 2026 محلات الحاج سلمي. جميع الحقوق محفوظة</p></footer>
+
+    <div id="add-success-modal" class="modal-bg hidden" style="z-index: 999998;">
+        <div class="modal-box success-view animate__animated animate__bounceIn">
+            <div class="success-icon-container" style="width: 60px; height: 60px; margin-bottom: 10px;">
+                <div class="success-check-mark"></div>
+            </div>
+            <h3 style="color: #fff; margin-bottom: 15px;">تم إضافة المنتج للسلة بنجاح ✔️</h3>
+            <div id="added-product-info" style="margin-bottom: 20px; color: var(--gold-matte); font-weight: bold;"></div>
+            
+            <div style="display: flex; gap: 10px; width: 100%;">
+                <button onclick="openCartFullscreen(); closeAddSuccessModal();" class="btn-primary" style="flex: 1; padding: 10px; font-size: 14px;">الذهاب للسلة 🛒</button>
+                <button onclick="closeAddSuccessModal()" class="btn-secondary" style="flex: 1; padding: 10px; font-size: 14px;">استمر في التسوق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-fullscreen-overlay" class="hidden">
+        <div class="cart-container-box">
+            <div class="cart-header">
+                <h2 style="color: #fff; font-size:24px;">سلة المشتريات 🛍️</h2>
+                <button onclick="closeCartFullscreen()" class="close-x-btn">✕ إغلاق</button>
+            </div>
+            <div id="items-in-cart" class="cart-items-container"></div>
+            <div class="cart-footer-fixed">
+                <div class="total-row"><span>الإجمالي:</span><span class="total-price"><span id="total-val">0</span> جنيه</span></div>
+                
+                <input type="text" id="client-name" class="form-input" placeholder="الاسم الثلاثي (مطلوب)">
+                <input type="tel" id="client-tel" class="form-input" placeholder="رقم الهاتف (11 رقم - مطلوب)" maxlength="11">
+                <input type="text" id="client-address" class="form-input" placeholder="العنوان بالتفصيل (اختياري)">
+                
+                <div class="submit-btns-row">
+                    <button id="order-submit-whatsapp" class="btn-whatsapp clickable-btn">إتمام الطلب (واتساب)</button>
+                    <button id="order-submit-telegram" class="btn-telegram clickable-btn">إتمام الطلب (مباشر)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="details-modal" class="modal-bg hidden" style="z-index: 99999999;">
+        <div class="modal-box details-view">
+            <button onclick="closeDetails()" class="close-x-btn" style="position:absolute; top:15px; left:15px; font-size:24px; cursor:pointer; z-index:100;">✕</button>
+            <div id="product-folder-content"></div>
+        </div>
+    </div>
+
+    <div id="checkout-success-modal" class="modal-bg hidden" style="z-index: 999999;">
+        <div class="modal-box success-view">
+            <div class="success-icon-container" style="background: rgba(46, 160, 67, 0.2); width:80px; height:80px;">
+                <div class="success-check-mark" style="width: 35px; height: 18px; border-width: 5px;"></div>
+            </div>
+            <h2 style="color: var(--gold-matte); margin-bottom: 10px; font-size: 26px;">تم تأكيد طلبك بنجاح! 🎉</h2>
+            <p style="color: #fff; font-size: 16px; margin-bottom: 25px;">سيتم مراجعة الطلب والتواصل معك قريباً.</p>
+            <button onclick="closeCheckoutSuccess()" class="btn-primary" style="width: 100%;">العودة للمتجر</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

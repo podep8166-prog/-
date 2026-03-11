@@ -1,0 +1,180 @@
+:root {
+    --bg-dark: #090b10; 
+    --card-dark: #11151c; 
+    --neon-cyan: #00f0ff; 
+    --gold-matte: #d4b884; 
+    --gold-glow: #ffdf99;
+    --text-main: #ffffff;
+    --text-muted: #8b949e;
+    --green-whatsapp: #2ea043;
+    --blue-telegram: #2f81f7;
+    --shadow-premium: 0 10px 40px rgba(0,0,0,0.8);
+}
+
+* { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+body, html { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; direction: rtl; scroll-behavior: smooth;}
+
+/* النيف بار والقائمة المنسدلة */
+.top-navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(9, 11, 16, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 240, 255, 0.1); position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 10px;}
+.nav-cart { position: relative; cursor: pointer; }
+.nav-cart .badge { position: absolute; top: -5px; right: -10px; background: #ff4d4d; color: #fff; border-radius: 50%; padding: 2px 6px; font-size: 12px; font-weight: bold; border: 2px solid var(--bg-dark);}
+.menu-btn { font-size: 28px; cursor: pointer; color: var(--neon-cyan); }
+
+.side-menu { position: fixed; top: 65px; left: 5%; background: var(--card-dark); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 12px; width: 250px; padding: 15px; box-shadow: var(--shadow-premium); z-index: 99; transform-origin: top; transition: 0.3s; opacity: 1; transform: scaleY(1); }
+.side-menu.hidden { opacity: 0; transform: scaleY(0); pointer-events: none; }
+.menu-header { color: var(--gold-matte); font-weight: bold; font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;}
+.side-menu a { display: block; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; transition: 0.2s; font-size: 15px;}
+.side-menu a:hover { background: rgba(0, 240, 255, 0.1); color: var(--neon-cyan); }
+
+/* الإشعارات Toasts */
+.toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 99999999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.toast { background: rgba(20, 20, 20, 0.95); backdrop-filter: blur(10px); color: #fff; padding: 15px 25px; border-radius: 8px; font-weight: bold; border-right: 5px solid; box-shadow: 0 5px 15px rgba(0,0,0,0.5); animation: slideDown 0.3s ease-out; }
+.toast.error { border-color: #ff4d4d; }
+.toast.success { border-color: var(--green-whatsapp); }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* النوافذ (Modals) */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 99999999 !important; }
+.modal-box { background-color: var(--card-dark); border-radius: 20px; width: 90%; max-width: 420px; padding: 30px; box-shadow: var(--shadow-premium); border: 1px solid rgba(212, 184, 132, 0.2); text-align: center; position: relative;}
+.close-x-btn { position: absolute; top: 15px; left: 15px; background: transparent; border: none; color: #ff4d4d; font-size: 24px; cursor: pointer; font-weight: bold; z-index: 100; }
+.hidden { display: none !important; }
+
+/* نوافذ الدخول وجوجل */
+.login-card { background: var(--card-dark); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 20px; padding: 40px; width: 90%; max-width: 400px; text-align: center; position: relative;}
+.login-title { font-size: 26px; color: var(--neon-cyan); margin-bottom: 5px; }
+.login-input { width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 16px; margin-bottom: 15px; transition: 0.3s; }
+.login-input:focus { border-color: var(--neon-cyan); outline: none; }
+.divider { color: var(--text-muted); margin: 20px 0; font-size: 14px; position: relative; }
+.login-google-btn { width: 100%; padding: 12px; background: #fff; color: #333; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+
+.google-box { background: #fff; border-radius: 8px; padding: 40px 30px; width: 90%; max-width: 400px; text-align: center; }
+.google-input { width: 100%; padding: 12px; border: 1px solid #dadce0; border-radius: 4px; font-size: 16px; margin-bottom: 10px; outline: none; color: #202124; direction: ltr; text-align: right;}
+.google-btn-solid { background: #1a73e8; color: white; border: none; padding: 10px 24px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+.google-btn-text { background: none; border: none; color: #1a73e8; font-weight: bold; cursor: pointer; }
+
+/* الهيرو والفولدر والعنوان */
+.hero-section { padding: 40px 5% 20px; text-align: center; }
+
+.glowing-folder-title {
+    display: inline-block; padding: 15px 30px;
+    background: rgba(17, 21, 28, 0.8); border: 2px solid var(--neon-cyan);
+    border-radius: 12px; box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.hero-address-glow {
+    font-size: 18px; font-weight: bold; color: #fff; line-height: 1.6;
+    margin-top: 20px; margin-bottom: 25px;
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+}
+
+.hero-phones-container { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+.hero-phones-container a {
+    background: rgba(212, 184, 132, 0.1); border: 1px solid var(--gold-matte);
+    color: var(--gold-matte); padding: 10px 25px; border-radius: 10px;
+    text-decoration: none; font-size: 18px; font-weight: bold; transition: 0.3s;
+    box-shadow: 0 0 10px rgba(212, 184, 132, 0.3);
+}
+.hero-phones-container a:hover {
+    background: var(--gold-matte); color: #111; box-shadow: 0 0 20px var(--gold-matte);
+}
+
+.hero-badge { background: rgba(0, 240, 255, 0.1); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); padding: 6px 15px; border-radius: 50px; font-size: 14px; margin-bottom: 20px; display: inline-block; }
+.gradient-text { font-size: 38px; font-weight: 900; line-height: 1.2; margin-bottom: 15px; background: linear-gradient(90deg, var(--neon-cyan), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subtext { color: var(--text-muted); font-size: 16px; margin-bottom: 30px; }
+.btn-primary { background: var(--neon-cyan); color: var(--bg-dark); padding: 12px 25px; border-radius: 8px; font-weight: bold; font-size: 16px; border: none; cursor: pointer; transition: 0.3s; }
+.btn-primary:hover { box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); transform: translateY(-2px);}
+.btn-secondary { background: transparent; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); padding: 12px 25px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s; }
+
+/* 🌟 المنتجات (التعديل الشامل للصور هنا) 🌟 */
+.store-block { padding: 20px 5%; }
+.section-title { color: #fff; font-size: 22px; margin-bottom: 25px; border-right: 4px solid var(--neon-cyan); padding-right: 10px; }
+.grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; }
+
+.item-card { 
+    position: relative; overflow: hidden; border-radius: 12px; padding: 2px; cursor: pointer; transition: 0.3s; 
+    display: flex; flex-direction: column; height: 100%;
+}
+.item-card:hover { transform: translateY(-8px); z-index: 10; }
+.item-card::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(transparent, transparent, transparent, var(--gold-glow)); animation: spin-light 4s linear infinite; }
+@keyframes spin-light { 100% { transform: rotate(360deg); } }
+
+.card-content { 
+    position: relative; z-index: 1; background: var(--card-dark); width: 100%; flex-grow: 1; 
+    border-radius: 10px; padding: 15px; display: flex; flex-direction: column; align-items: center;
+    overflow: hidden; /* ضروري عشان زوايا الصورة من فوق تتقص مع الكارت */
+}
+
+/* التعديل الجبار للصور عشان تملى الفولدر تماماً وتكبر */
+.card-content img { 
+    width: calc(100% + 30px); /* يملى الفراغ يمين وشمال */
+    margin-top: -15px; /* يملى الفراغ لفوق */
+    margin-left: -15px;
+    margin-right: -15px;
+    height: 180px; /* تكبير الارتفاع */
+    object-fit: contain; /* عشان المنتج يفضل كامل بدون قص */
+    background: #fff; /* خلفية بيضاء تملى المستطيل كله */
+    padding: 10px; /* مسافة أمان للمنتج جوه المربع الأبيض */
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--gold-matte); /* خط شيك يفصل الصورة عن السعر */
+}
+
+.unit-tag { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.8); color: var(--neon-cyan); padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; z-index: 5;}
+.card-content h3 { font-size: 15px; color: #fff; margin-bottom: 5px; text-align: center; }
+.price-row { color: var(--gold-matte); font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+
+/* دمج الأزرار لأسفل عشان يبقوا على خط واحد */
+.qty-control { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; margin-top: auto; }
+.qty-btn-outline { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; border-radius: 4px; font-size: 18px; cursor: pointer; }
+.qty-val { font-size: 16px; color: #fff; min-width: 20px; text-align: center;}
+.add-to-cart-btn { width: 100%; background-color: rgba(0, 240, 255, 0.1); color: var(--neon-cyan); border: 1px solid var(--neon-cyan); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s;}
+.add-to-cart-btn:hover { background-color: var(--neon-cyan); color: var(--bg-dark); }
+
+/* نافذة النجاح */
+.success-view { display: flex; flex-direction: column; align-items: center; }
+.success-icon-container { border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(46, 160, 67, 0.2); }
+.success-check-mark { border-left: 4px solid var(--green-whatsapp); border-bottom: 4px solid var(--green-whatsapp); transform: rotate(-45deg); width: 25px; height: 12px; margin-top: -5px;}
+
+/* الذكاء الاصطناعي */
+#floating-ai { 
+    position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #1a73e8, #8a2be2); 
+    width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+    cursor: pointer; z-index: 1000; box-shadow: 0 5px 20px rgba(26, 115, 232, 0.6);
+    animation: floatBot 3s ease-in-out infinite; 
+}
+@keyframes floatBot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+#floating-ai img { width: 30px; filter: invert(1); }
+#ai-chat-box { position: fixed; bottom: 90px; right: 20px; width: 320px; background: var(--card-dark); border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; z-index: 1000; overflow: hidden; }
+.ai-header { background: linear-gradient(90deg, #1a73e8, #8a2be2); color: #fff; padding: 12px; display: flex; justify-content: space-between; font-weight: bold;}
+.ai-body { padding: 15px; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: rgba(0,0,0,0.4);}
+.ai-msg { background: rgba(26, 115, 232, 0.2); color: #fff; padding: 10px; border-radius: 10px 10px 0 10px; align-self: flex-start; max-width: 85%; font-size:14px; line-height: 1.5; border: 1px solid rgba(26, 115, 232, 0.3);}
+.user-msg { background: var(--gold-matte); color: #111; padding: 10px; border-radius: 10px 10px 10px 0; align-self: flex-end; max-width: 85%; font-size:14px; font-weight:bold;}
+.ai-footer { display: flex; padding: 10px; background: var(--card-dark);}
+.ai-footer input { flex: 1; padding: 10px; border-radius: 8px; border: none; background: rgba(255,255,255,0.05); color: #fff; outline: none; }
+.ai-footer button { background: #1a73e8; color: #fff; border: none; width: 40px; border-radius: 8px; cursor: pointer; margin-right: 10px;}
+
+/* السلة الشاشة الكاملة (التغبيش - Blur) */
+#cart-fullscreen-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); z-index: 99999; display: flex; justify-content: center; align-items: center; }
+.cart-container-box { width: 100%; max-width: 600px; height: 100vh; background: var(--card-dark); display: flex; flex-direction: column; box-shadow: var(--shadow-premium); border-right: 1px solid rgba(0, 240, 255, 0.2); }
+@media (min-width: 600px) { .cart-container-box { height: 90vh; border-radius: 20px; border: 1px solid rgba(0, 240, 255, 0.2); } }
+
+.cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(0,0,0,0.3);}
+.cart-items-container { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+.cart-row { background-color: rgba(255,255,255,0.03); border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 15px; border: 1px solid rgba(255,255,255,0.05);}
+.cart-row img { width: 60px; height: 60px; object-fit: contain; background: #fff; border-radius: 8px; padding: 5px;}
+.cart-item-info { flex: 1; }
+.cart-item-info strong { color: #fff; font-size: 15px; }
+.cart-item-info span { color: var(--gold-matte); font-size: 15px; font-weight: bold; display: block;}
+.delete-btn { background: transparent; border: none; font-size: 20px; cursor: pointer; color: #ff4d4d; }
+
+.cart-footer-fixed { padding: 20px; background: rgba(0,0,0,0.6); border-top: 1px solid rgba(255,255,255,0.05); }
+.total-row { display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; margin-bottom: 15px; color:#fff;}
+.total-price { color: var(--neon-cyan); }
+.form-input { width: 100%; padding: 12px; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 15px; margin-bottom: 10px; outline: none; }
+.form-input:focus { border-color: var(--neon-cyan); }
+.submit-btns-row { display: flex; gap: 10px; margin-top: 10px;}
+.btn-whatsapp { flex: 1; padding: 12px; border-radius: 8px; border: none; font-weight: bold; color: #fff; cursor: pointer; background: var(--green-whatsapp);}
+.btn-telegram { flex: 1.5; padding: 12px; border-radius: 8px; border: none; font-weight: bold; color: #fff; cursor: pointer; background: var(--blue-telegram);}
+.clickable-btn:active { transform: scale(0.95); }
+.shop-footer { padding: 30px; text-align: center; color: var(--text-muted); font-size: 14px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 30px; }
